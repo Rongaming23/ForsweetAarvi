@@ -1,5 +1,5 @@
 // ===== PERSONAL SETTINGS =====
-const PASSCODE = "1312"; // Change to your own 4-digit code.
+const PASSCODE = "1201"; // Change to your own 4-digit code.
 
 // Put 17 images in the photos folder, named photo1.jpg through photo17.jpg.
 // For PNG files, change each .jpg below to .png.
