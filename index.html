@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbe3ed">
+  <title>For Aarvi Baby ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Dancing+Script:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="floating-hearts" aria-hidden="true"></div>
+  <audio id="bgMusic" src="music/Song.mp3" loop preload="auto"></audio>
+  <button class="music-toggle" id="musicToggle" aria-label="Toggle background music">♫</button>
+
+  <main class="app">
+    <section class="screen active" id="welcome">
+      <div class="hero-heart"><span>♥</span><b>A</b></div>
+      <p class="eyebrow">A little something made with love</p>
+      <h1>Hey, Aarvi baby <span>♥</span></h1>
+      <p class="lead">I have something from my heart to share with you.<br>Will you give me a little moment?</p>
+      <button class="primary" id="startBtn">Listen to my heart 💝</button>
+      <p class="tiny">Made especially for you</p>
+    </section>
+
+    <section class="screen" id="passcode">
+      <div class="lock">🔐</div>
+      <p class="eyebrow">A little secret, just for you</p>
+      <h2>ENTER PASSCODE</h2>
+      <div class="pass-dots" id="passDots"><i></i><i></i><i></i><i></i></div>
+      <p class="muted" id="passMessage">Something special is waiting for you</p>
+      <div class="keypad" id="keypad">
+        <button data-key="1">1</button><button data-key="2">2</button><button data-key="3">3</button>
+        <button data-key="4">4</button><button data-key="5">5</button><button data-key="6">6</button>
+        <button data-key="7">7</button><button data-key="8">8</button><button data-key="9">9</button>
+        <span></span><button data-key="0">0</button><button data-key="delete">⌫</button>
+      </div>
+      <button class="text-button" data-back="welcome">← Back</button>
+    </section>
+
+    <section class="screen" id="envelope">
+      <button class="back-link" data-back="passcode">← Back</button>
+      <div class="envelope-wrap" id="envelopeTap" role="button" tabindex="0" aria-label="Open the letter">
+        <div class="envelope-shape"><div class="flap"></div><div class="seal">♥</div></div>
+      </div>
+      <p class="script-label">CLICK TO OPEN <span>♥</span></p>
+      <p class="muted">A little note from me to you</p>
+    </section>
+
+    <section class="screen story" id="story">
+      <div class="progress"><span id="progressBar"></span></div>
+      <div class="story-emoji" id="storyEmoji">🧸</div>
+      <h2 class="script-heading" id="storyHeading">You Mean Everything</h2>
+      <div class="message-card" id="storyMessage"></div>
+      <div class="story-actions">
+        <button class="secondary" id="storyBack">← Back</button>
+        <button class="primary" id="storyNext">Next →</button>
+      </div>
+    </section>
+
+    <section class="screen" id="letter">
+      <p class="eyebrow">A VIRTUAL PEACE OFFERING ❤️</p>
+      <article class="letter-card">
+        <h2 class="letter-title">My Dearest Aarvi baby,</h2>
+        <p>I’m genuinely sorry for upsetting you. I know that saying sorry cannot instantly fix everything, but I want you to know that your feelings matter to me.</p>
+        <p>I should have communicated better instead of leaving you wondering. You deserve patience, honesty and care — not confusion.</p>
+        <div class="letter-cat">🐱</div>
+        <p>I’m not asking you to forget how you felt. I’m asking for a chance to listen, understand and do better through my actions. Whenever you’re ready, I’d really like to hear you out.</p>
+        <p class="signature">With care, always ❤️</p>
+      </article>
+      <button class="primary" id="toMemories">A few memories of us →</button>
+    </section>
+
+    <section class="screen" id="memories">
+      <p class="eyebrow">LITTLE MOMENTS, BIG MEANING</p>
+      <h2 class="memories-title">Our Memories <span>♥</span></h2>
+      <div class="slideshow" id="slideshow">
+        <div class="photo-stage" id="photoStage">
+          <img id="slideImage" src="photos/photo1.jpg" alt="Memory photo 1">
+          <div class="photo-placeholder" id="photoPlaceholder">
+            <span>📸</span><b>Your 17 photos will appear here</b>
+            <small>Add photo1.jpg through photo17.jpg inside the photos folder.</small>
+          </div>
+          <div class="heart-burst" id="heartBurst" aria-hidden="true">♥</div>
+          <button class="slide-arrow prev" id="prevSlide" aria-label="Previous photo">‹</button>
+          <button class="slide-arrow next" id="nextSlide" aria-label="Next photo">›</button>
+          <div class="photo-count" id="photoCount">1 / 17</div>
+        </div>
+      </div>
+      <div class="slide-dots" id="slideDots"></div>
+      <p class="memory-caption" id="memoryCaption">A new little love note appears with every photo.</p>
+      <button class="primary" id="finishBtn">One last thing 💗</button>
+    </section>
+
+    <section class="screen" id="final">
+      <div class="final-heart">💗</div>
+      <p class="eyebrow">ONE LAST THING</p>
+      <h1>I'm listening, Aarvi.</h1>
+      <p class="lead">No pressure to reply right away. Your feelings matter, and whenever you feel ready, I'm here to listen with an open mind.</p>
+      <div class="final-note">You are important. Always remember that. 🌷</div>
+      <button class="secondary" id="restartBtn">Read it again ↻</button>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

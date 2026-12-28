@@ -1,0 +1,101 @@
+*{box-sizing:border-box}
+:root{--pink:#c92367;--deep:#9d174d;--pale:#fdeaf2;--ink:#60384a}
+html,body{margin:0;min-height:100%;font-family:"DM Sans",sans-serif;color:var(--ink)}
+body{min-height:100vh;background:radial-gradient(circle at 20% 15%,#fff8fb,#fbe4ee 55%,#f7d5e5);overflow-x:hidden}
+button{font:inherit;cursor:pointer}
+.floating-hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.floating-hearts:before{content:"♥  ♡    ♥      ♡   ♥";position:absolute;inset:-10%;font-size:clamp(22px,5vw,46px);letter-spacing:32px;line-height:145px;color:#df7fa5;opacity:.16;transform:rotate(-13deg);animation:drift 24s linear infinite}
+@keyframes drift{to{transform:translateY(-110px) rotate(-13deg)}}
+.app{position:relative;z-index:1;width:min(100%,560px);min-height:100svh;margin:auto;padding:26px 20px 38px;display:flex;align-items:center;justify-content:center}
+.screen{display:none;width:100%;min-height:calc(100svh - 64px);flex-direction:column;align-items:center;justify-content:center;text-align:center;animation:screenIn .5s ease both}
+.screen.active{display:flex}
+@keyframes screenIn{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}
+h1{font-size:clamp(2.1rem,8vw,3.1rem);line-height:1.12;margin:0 0 15px;color:#7e234b}
+h1 span,.memories-title span{color:#d42c72}
+h2{color:var(--deep)}
+.eyebrow{font-size:.76rem;letter-spacing:.15em;text-transform:uppercase;color:#ad5b7d;font-weight:700;margin:0 0 15px}
+.lead{font-size:1.02rem;line-height:1.8;color:#795367;margin:0 auto 27px;max-width:420px}
+.muted{color:#956a7d;line-height:1.6}
+.tiny{font-size:.78rem;color:#b17c94;margin-top:20px}
+.hero-heart{height:220px;width:220px;display:grid;place-items:center;position:relative;margin-bottom:18px}
+.hero-heart span{font-size:205px;color:#bf234f;text-shadow:0 15px 24px #a82a4a33;line-height:1}
+.hero-heart b{position:absolute;color:white;font-family:"Dancing Script",cursive;font-size:65px}
+.primary,.secondary{border-radius:999px;padding:15px 24px;font-weight:700;border:0;min-width:180px;box-shadow:0 10px 22px #c72b6830;transition:transform .2s}
+.primary{background:linear-gradient(120deg,#d93e7e,#b91558);color:white}
+.secondary{background:#fff;color:#a75a7b;border:2px solid #e8c4d3;box-shadow:none}
+.primary:active,.secondary:active{transform:scale(.97)}
+.lock{font-size:78px;margin-bottom:14px}
+.pass-dots{display:flex;gap:12px;margin:18px 0 10px}
+.pass-dots i{width:19px;height:19px;border-radius:50%;background:white;border:2px solid #e7b5ca}
+.pass-dots i.filled{background:#c92367;border-color:#c92367}
+.keypad{display:grid;grid-template-columns:repeat(3,68px);gap:12px;margin:24px auto}
+.keypad button{height:63px;width:68px;border:0;border-radius:50%;background:#fff;color:#a51e55;font-size:1.4rem;font-weight:700;box-shadow:0 6px 0 #e9bfd0,0 9px 15px #b94a7020}
+.keypad button:active{transform:translateY(3px)}
+.text-button,.back-link{border:0;background:transparent;color:#ad5c7d;font-weight:700;padding:12px}
+#envelope{position:relative}
+.back-link{position:absolute;top:15px;left:8px}
+.envelope-wrap{width:min(82vw,340px);height:210px;display:grid;place-items:center;cursor:pointer;margin-top:35px}
+.envelope-shape{width:100%;height:170px;background:linear-gradient(145deg,#fffdf8,#f7e9df);border:2px solid #e8cfae;border-radius:8px;position:relative;box-shadow:0 16px 30px #9e567526}
+.envelope-shape:before{content:"";position:absolute;inset:auto 0 0;border-left:168px solid #f5e2dc;border-right:168px solid #f5e2dc;border-top:110px solid transparent}
+.flap{position:absolute;top:-1px;left:0;width:0;height:0;border-left:168px solid transparent;border-right:168px solid transparent;border-top:110px solid #f1cbd8;transform-origin:top;transition:transform .65s;z-index:2}
+.envelope-shape.open .flap{transform:rotateX(180deg)}
+.seal{position:absolute;z-index:3;top:68px;left:calc(50% - 17px);font-size:34px;color:#d43a76}
+.script-label,.script-heading,.letter-title,.signature{font-family:"Dancing Script",cursive}
+.script-label{font-size:1.4rem;color:#a84d72;margin:20px 0 5px}
+.story{gap:18px}
+.progress{width:100%;height:5px;background:#f2c9d9;border-radius:9px;overflow:hidden;margin-bottom:20px}
+.progress span{display:block;height:100%;background:#c92367;transition:width .3s}
+.story-emoji{font-size:90px;min-height:105px}
+.script-heading{font-size:2.5rem;margin:0;color:#a51953}
+.message-card{width:100%;background:#fff9fc;border-radius:22px;padding:24px 20px;font:1.1rem/1.65 Georgia,serif;color:#8d4a68;box-shadow:0 12px 30px #b6427020}
+.story-actions{display:flex;gap:12px;width:100%;justify-content:center;margin-top:8px}
+.story-actions button{flex:1;max-width:190px;min-width:0}
+.letter-card{width:100%;background:#fffaf0;border:1px solid #ead7b5;border-radius:22px;padding:24px 21px;margin:10px 0 22px;box-shadow:0 12px 28px #9e56751c}
+.letter-title{font-size:2rem;margin:0 0 20px}
+.letter-card p:not(.signature){font:1.3rem/1.5 "Dancing Script",cursive;color:#54414a}
+.letter-cat{font-size:58px;margin:10px}
+.signature{font-size:1.7rem;color:#9d285b;margin-bottom:0}
+.memories-title{font-size:1.55rem;margin:0 0 17px}
+.slideshow{width:100%;height:min(59svh,440px);min-height:270px;border:8px solid #fff8fb;border-radius:24px;overflow:hidden;box-shadow:0 12px 28px #9e567526;background:#f8dce8}
+.photo-stage{height:100%;width:100%;position:relative;overflow:hidden;display:grid;place-items:center}
+#slideImage{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(.96);transition:opacity .45s ease,transform .65s ease}
+#slideImage.visible{opacity:1;transform:scale(1)}
+#slideImage.entering{animation:photoReveal .75s cubic-bezier(.2,.8,.2,1) both}
+@keyframes photoReveal{0%{opacity:0;transform:scale(.82) rotate(-2deg);filter:blur(5px)}65%{opacity:1;transform:scale(1.035) rotate(1deg);filter:blur(0)}100%{opacity:1;transform:scale(1) rotate(0)}}
+.photo-placeholder{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:20px;color:#99536f;background:linear-gradient(145deg,#fce8f0,#f8d8e6)}
+.photo-placeholder span{font-size:52px}.photo-placeholder small{max-width:260px;line-height:1.5}
+.heart-burst{position:absolute;left:50%;top:50%;z-index:3;transform:translate(-50%,-50%) scale(0);font-size:clamp(60px,20vw,130px);color:#ed3d83;text-shadow:0 5px 22px #b9165b66;opacity:0;pointer-events:none}
+.heart-burst.pop{animation:heartPop .78s ease-out both}
+@keyframes heartPop{0%{opacity:0;transform:translate(-50%,-50%) scale(.1) rotate(-20deg)}25%{opacity:1;transform:translate(-50%,-50%) scale(1.18) rotate(8deg)}55%{opacity:.9;transform:translate(-50%,-50%) scale(.92) rotate(-5deg)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.55) rotate(8deg)}}
+.slide-arrow{position:absolute;z-index:4;top:50%;transform:translateY(-50%);width:42px;height:42px;border:0;border-radius:50%;background:#ffffffdf;color:#a31e56;font-size:30px;line-height:1}
+.slide-arrow.prev{left:9px}.slide-arrow.next{right:9px}
+.photo-count{position:absolute;z-index:4;right:12px;bottom:12px;padding:6px 11px;border-radius:20px;background:#32132299;color:white;font-size:.78rem}
+.slide-dots{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:14px 0 8px;max-width:330px}
+.slide-dots button{width:7px;height:7px;border:0;border-radius:50%;padding:0;background:#dfa4bc}
+.slide-dots button.active{background:#b91f5c;transform:scale(1.45)}
+.memory-caption{color:#89546b;line-height:1.55;min-height:25px;margin:4px 0 16px}
+.final-heart{font-size:96px;animation:pulse 1.5s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.12)}}
+.final-note{background:#fff8fb;border:1px solid #f1ccdc;border-radius:18px;padding:17px 20px;margin:4px 0 22px;color:#a03b67;line-height:1.6}
+.music-toggle{position:fixed;z-index:5;right:16px;top:16px;border:0;border-radius:50%;width:44px;height:44px;background:#fff;color:#b51e5b;font-size:22px;box-shadow:0 5px 18px #9e567533}
+@media(max-width:380px){.app{padding:18px 15px}.keypad{gap:9px}.keypad button{width:63px;height:59px}.message-card{font-size:1rem}.story-actions{gap:8px}}
+
+/* Long changing memory message under each photo */
+.memory-caption{
+  width:100%;
+  min-height:118px;
+  margin:12px 0 18px;
+  padding:18px 19px;
+  border:1px solid #f0c7d8;
+  border-radius:20px;
+  background:linear-gradient(145deg,#fffafd,#fff0f6);
+  color:#87445f;
+  font:1.16rem/1.7 "Dancing Script",cursive;
+  font-weight:600;
+  box-shadow:0 8px 22px #b6427018;
+  animation:captionIn .55s ease both;
+}
+@keyframes captionIn{
+  from{opacity:0;transform:translateY(12px)}
+  to{opacity:1;transform:translateY(0)}
+}
